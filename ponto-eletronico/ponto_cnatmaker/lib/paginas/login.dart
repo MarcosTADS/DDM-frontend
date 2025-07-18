@@ -27,7 +27,7 @@ class _LoginScreenState extends State<LoginScreen> {
   Widget build(BuildContext context) {
     const Color primaryColor = Color(0xFFF0F8FF); // fundo
     const Color accentColor = Color(0xFF2FBC7C); // botão
-    const Color textFieldBgColor = Color(0xFFE6E6E6); // Cinza claro dos campos de texto
+    const Color textFieldBgColor = Color(0xFFE6E6E6); // campos de texto
     const Color textColor = Color(0xFF333333);
 
     final screenHeight = MediaQuery.of(context).size.height;
@@ -133,7 +133,6 @@ class _LoginScreenState extends State<LoginScreen> {
                                   color: Colors.grey[600],
                                 ),
                                 onPressed: () {
-                                  // Atualiza o estado para mostrar/ocultar a senha
                                   setState(() {
                                     _isPasswordObscured = !_isPasswordObscured;
                                   });
@@ -183,7 +182,6 @@ class _LoginScreenState extends State<LoginScreen> {
                           // --- LINK ESQUECEU A SENHA ---
                           TextButton(
                             onPressed: () {
-                              print('Link "Esqueceu a senha" pressionado');
                             },
                             child: const Text(
                               'Esqueceu ou deseja alterar sua senha?',
@@ -238,7 +236,6 @@ class _LoginScreenState extends State<LoginScreen> {
                           // --- LINK LOGIN EMPRESA ---
                           TextButton(
                             onPressed: () {
-                              // TODO: Implementar lógica para login de empresa
                               print('Link "Login Empresa" pressionado');
                             },
                             child: const Text(

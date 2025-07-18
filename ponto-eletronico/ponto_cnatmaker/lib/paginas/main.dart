@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:ponto_cnatmaker/controles/main_controler.dart'; // Corrija o nome se for diferente
+import 'package:ponto_cnatmaker/controles/main_controler.dart';
 import 'package:ponto_cnatmaker/paginas/login.dart';
 import 'package:provider/provider.dart';
 

@@ -16,10 +16,9 @@ class _SignUpScreenState extends State<CadastroScreen> {
   Widget build(BuildContext context) {
     const Color primaryColor = Color(0xFFF0F8FF); //  fundo
     const Color accentColor = Color(0xFF2FBC7C); //  botão
-    const Color textFieldBgColor = Color(0xFFE6E6E6); // Cinza claro dos campos de texto
+    const Color textFieldBgColor = Color(0xFFE6E6E6); // campos de texto
     const Color textColor = Color(0xFF333333);
 
-    // Obtém o tamanho da tela para um layout responsivo
     final screenHeight = MediaQuery.of(context).size.height;
     final screenWidth = MediaQuery.of(context).size.width;
 
@@ -110,8 +109,6 @@ class _SignUpScreenState extends State<CadastroScreen> {
                         ),
                       ),
                       onPressed: () {
-                        // TODO: Implementar a lógica de cadastro aqui
-                        print('Botão Cadastrar pressionado!');
                       },
                       child: const Text(
                         'Cadastrar',
