@@ -5,7 +5,7 @@ import 'dart:convert';
 class MainController extends ChangeNotifier {
   bool _estaCarregando = false;
   String? _errorMessage;
-  String? _authToken; // Armazena o token de autenticação
+  String? _authToken;
   String? _matricula;
   String? _nome;
 
@@ -36,7 +36,7 @@ class MainController extends ChangeNotifier {
 
       if (response.statusCode == 200) {
         final responseData = jsonDecode(response.body);
-        _authToken = responseData['token']; // Salva o token retornado
+        _authToken = responseData['token'];
         _matricula = matricula;
 
         final userData = responseData['user'];

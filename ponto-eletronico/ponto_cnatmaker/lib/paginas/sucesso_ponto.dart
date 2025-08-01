@@ -18,10 +18,10 @@ class ConfirmationScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const Color backgroundColor = Color(0xFFF0F8FF); // Fundo claro
-    const Color primaryAccentColor = Color(0xFF2FBC7C); // Verde principal
-    const Color darkTextColor = Color(0xFF333333); // Texto escuro
-    const Color cardBackgroundColor = Colors.white; // Fundo do card
+    const Color backgroundColor = Color(0xFFF0F8FF);
+    const Color primaryAccentColor = Color(0xFF2FBC7C);
+    const Color darkTextColor = Color(0xFF333333);
+    const Color cardBackgroundColor = Colors.white;
 
     final String formattedDate = "${pontoDateTime.day.toString().padLeft(2, '0')}/${pontoDateTime.month.toString().padLeft(2, '0')}/${pontoDateTime.year}";
     final String formattedTime = "${pontoDateTime.hour.toString().padLeft(2, '0')}:${pontoDateTime.minute.toString().padLeft(2, '0')}";
@@ -49,7 +49,7 @@ class ConfirmationScreen extends StatelessWidget {
           IconButton(
             icon: const Icon(Icons.logout, color: darkTextColor),
             onPressed: () {
-              // Lógica de logout
+
             },
           )
         ],
@@ -60,7 +60,7 @@ class ConfirmationScreen extends StatelessWidget {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              // --- CARD DE COMPROVANTE ---
+
               Container(
                 decoration: BoxDecoration(
                     color: cardBackgroundColor,
