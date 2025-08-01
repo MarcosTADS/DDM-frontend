@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:ponto_cnatmaker/paginas/cadastro.dart';
+import 'package:ponto_cnatmaker/paginas/dashboard.dart';
 import 'package:ponto_cnatmaker/controles/main_controler.dart';
 import 'package:provider/provider.dart';
 
@@ -162,11 +163,32 @@ class _LoginScreenState extends State<LoginScreen> {
                                 borderRadius: BorderRadius.circular(12.0),
                               ),
                             ),
-                            onPressed: () {
+                            onPressed: () async {
                               final matricula = _matriculaController.text;
                               final senha = _senhaController.text;
-                              controller.login(matricula, senha);
-                              print('Botão login!');
+
+                              if (matricula.isEmpty || senha.isEmpty) {
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  SnackBar(content: Text('Preencha todos os campos')),
+                              );
+                                return;
+                              }
+
+                              await controller.login(matricula, senha);
+
+                              if (controller.errorMessage != null) {
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  SnackBar(content: Text(controller.errorMessage!)),
+                                );
+                              } else {
+                                Navigator.pushReplacement(
+                                  context,
+                                  MaterialPageRoute(builder: (context) =>
+                                      DashboardScreen(
+                                        nomeUsuario: matricula,
+                                        matriculaUsuario: matricula,)),
+                                );
+                              };
                             },
                             child: const Text(
                               'Acessar',

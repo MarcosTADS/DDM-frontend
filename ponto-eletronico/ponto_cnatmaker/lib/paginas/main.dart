@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:ponto_cnatmaker/controles/main_controler.dart';
 import 'package:ponto_cnatmaker/paginas/login.dart';
+import 'package:ponto_cnatmaker/data/data_base.dart';
+import 'package:ponto_cnatmaker/paginas/dashboard.dart';
 import 'package:provider/provider.dart';
 
 void main() {
@@ -12,8 +14,16 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ChangeNotifierProvider(
-      create: (context) => MainController(),
+    return MultiProvider(
+      providers:[
+        ChangeNotifierProvider(
+          create: (context) => MainController(),
+      ),
+        Provider<AppDatabase>(
+          create: (context) => AppDatabase(),
+          dispose: (context, db) => db.close(),
+      ),
+    ],
       child: MaterialApp(
         title: 'Ponto Eletrônico',
         debugShowCheckedModeBanner: false,
